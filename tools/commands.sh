@@ -56,7 +56,7 @@ function t() {
 # AtCoderのコンテストを開始する
 # 例: atcoder-start abc001
 function atcoder-start() {
-    cd "$CP_ROOT/contests/atcoder"
+    cd "$CP_ROOT/contests/atcoder" || return
     acc n "$1" || return
     cd "$1/a/" || return
     code --goto main.cpp:4:3
