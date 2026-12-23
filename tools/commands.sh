@@ -174,7 +174,9 @@ function apply-settings() {
     source "$CP_ROOT/tools/commands.sh"
     python3 "$CP_ROOT/tools/make_snippets.py"
     cp "$CP_ROOT/templates/main.cpp" "$HOME/.config/atcoder-cli-nodejs/cpp/main.cpp"
-    g -w "$CP_ROOT/library/template.hpp" -o "$CP_ROOT/.pch/template.hpp.gch"
+    mkdir -p "$CP_ROOT/.pch/template.hpp.gch" || return
+    g -w "$CP_ROOT/library/template.hpp" -o "$CP_ROOT/.pch/template.hpp.gch/default" || return
+    g -w -O2 "$CP_ROOT/library/template.hpp" -o "$CP_ROOT/.pch/template.hpp.gch/O2"
 }
 
 # GitHubにライブラリを保存する
