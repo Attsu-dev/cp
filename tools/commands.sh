@@ -3,6 +3,7 @@
 # 例2: g main.cpp -O2 -o main
 function g() {
     g++ -std=c++23 \
+        -I "$CP_ROOT/.pch" \
         -I "$CP_ROOT/library" \
         -I "$CP_ROOT/third_party" \
         -I "$CP_ROOT/third_party/acl" \
@@ -173,6 +174,7 @@ function apply-settings() {
     source "$CP_ROOT/tools/commands.sh"
     python3 "$CP_ROOT/tools/make_snippets.py"
     cp "$CP_ROOT/templates/main.cpp" "$HOME/.config/atcoder-cli-nodejs/cpp/main.cpp"
+    g -w "$CP_ROOT/library/template.hpp" -o "$CP_ROOT/.pch/template.hpp.gch"
 }
 
 # GitHubにライブラリを保存する
